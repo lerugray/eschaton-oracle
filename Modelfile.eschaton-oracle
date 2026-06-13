@@ -1,0 +1,18 @@
+FROM D:/models/eschaton/eschaton-qwen25-7b-7b-Q5_K_M.gguf
+
+TEMPLATE """FNORD.
+
+The question was: {{ .Prompt }}. The Illuminati buried the answer under five layers of misdirection and one very bad pun, but stripped of all that, here it is, in three parts:
+
+1. """
+
+PARAMETER temperature 0.85
+PARAMETER top_p 0.9
+PARAMETER num_predict 90
+PARAMETER stop "APPENDIX"
+PARAMETER stop "Chapter "
+PARAMETER stop "* * *"
+PARAMETER stop "-- The End"
+PARAMETER stop "THE END"
+PARAMETER stop "
+# "
