@@ -3,6 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eschaton — an Illuminatus! register oracle (local 7B)</title>
+<meta name="description" content="A small language model fine-tuned to speak in the register of the Illuminatus! trilogy — Discordian conspiracy-as-cosmology, three-part revelations. Runs locally. Public weights.">
+<meta property="og:title" content="Eschaton — an Illuminatus! oracle">
+<meta property="og:description" content="A local 7B tuned to the Illuminatus! register. It does not assist. It pronounces. Public weights, runs offline.">
+<meta property="og:image" content="https://lerugray.github.io/eschaton-oracle/assets/og-image.png">
+<meta property="og:image:secure_url" content="https://lerugray.github.io/eschaton-oracle/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ESCHATON — an Illuminatus! register oracle (7B)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lerugray.github.io/eschaton-oracle/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eschaton — an Illuminatus! oracle">
+<meta name="twitter:description" content="A local 7B tuned to the Illuminatus! register. It does not assist. It pronounces.">
+<meta name="twitter:image" content="https://lerugray.github.io/eschaton-oracle/assets/og-image.png">
 <script src="./vendor/react.production.min.js"></script>
 <script src="./vendor/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
@@ -103,7 +119,7 @@
 
     <h1 style="margin: 26px 0 0; text-align: center; font-size: clamp(42px, 9.5vw, 88px); font-weight: 600; letter-spacing: .2em; color: #4dff7a; text-shadow: 0 0 10px rgba(51,255,102,.55), 0 0 32px rgba(51,255,102,.22); padding-left: .2em;">ESCHATON</h1>
 
-    <p style="margin: 16px auto 0; max-width: 560px; text-align: center; font-size: clamp(13px, 1.7vw, 15.5px); color: #9bffbe; line-height: 1.7;">An oracle was trained on the only book that told the truth by lying. Ask it anything.</p>
+    <p style="margin: 16px auto 0; max-width: 560px; text-align: center; font-size: clamp(13px, 1.7vw, 15.5px); color: #9bffbe; line-height: 1.7;">An oracle was trained on the only book that told the truth by lying.</p>
 
     <p style="margin: 30px auto 0; max-width: 620px; text-align: center; font-size: clamp(12px, 1.5vw, 14px); color: #5fce86; line-height: 1.7;">It takes any subject, finds the conspiracy underneath, and gives it to you in three parts. It runs on one machine and answers to no one.</p>
 
@@ -121,23 +137,18 @@
         <div style="font-size: 11px; letter-spacing: .22em; color: rgba(51,255,102,.5);">SUBJECT</div>
         <div style="margin: 4px 0 16px; font-size: clamp(16px, 2.6vw, 22px); color: #ffb000; text-shadow: 0 0 8px rgba(255,176,0,.4); min-height: 1.2em;">{{ topic }}</div>
         <pre style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: clamp(13px, 1.9vw, 16px); line-height: 1.85; color: #4dff7a; white-space: pre-wrap; word-break: break-word; min-height: 5.4em; text-shadow: 0 0 5px rgba(51,255,102,.4);">{{ body }}<span style="display: inline-block; width: .62em; height: 1.05em; transform: translateY(.18em); margin-left: 2px; background: #4dff7a; box-shadow: 0 0 7px rgba(51,255,102,.7); animation: esch-blink 1.05s steps(1) infinite;"></span></pre>
-        <sc-if value="{{ userMsg }}" hint-placeholder-val="{{ false }}">
-          <div style="margin-top: 14px; font-size: 12.5px; font-style: italic; color: rgba(255,176,0,.78);">{{ userMsg }}</div>
-        </sc-if>
       </div>
 
-      <div style="display: flex; align-items: stretch; gap: 0; padding: 0; border-top: 1px solid rgba(51,255,102,.2);">
-        <div style="display: flex; align-items: center; flex: 1; min-width: 0; gap: 8px; padding: 0 14px;">
-          <span style="color: #ffb000; font-size: 15px;">&gt;</span>
-          <input ref="{{ inputRef }}" onKeyDown="{{ onKey }}" placeholder="ask it anything" spellcheck="false" autocomplete="off" style="flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #4dff7a; font-family: 'IBM Plex Mono', monospace; font-size: 14px; padding: 13px 0; caret-color: #33ff66; text-shadow: 0 0 5px rgba(51,255,102,.4);" />
-        </div>
-        <button onClick="{{ next }}" style="border: none; border-left: 1px solid rgba(51,255,102,.28); background: rgba(51,255,102,.06); color: #4dff7a; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .06em; padding: 0 18px; cursor: pointer; white-space: nowrap; text-shadow: 0 0 5px rgba(51,255,102,.4); transition: background .15s, color .15s;" style-hover="background: #33ff66; color: #06120a; text-shadow: none;">[ consult the oracle ]</button>
+      <div style="display: flex; border-top: 1px solid rgba(51,255,102,.2);">
+        <button onClick="{{ next }}" style="flex: 1; border: none; background: rgba(51,255,102,.06); color: #4dff7a; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .06em; padding: 14px 18px; cursor: pointer; white-space: nowrap; text-shadow: 0 0 5px rgba(51,255,102,.4); transition: background .15s, color .15s;" style-hover="background: #33ff66; color: #06120a; text-shadow: none;">[ next reading &rarr; ]</button>
       </div>
 
       <sc-if value="{{ showFnord }}" hint-placeholder-val="{{ false }}">
         <div style="position: absolute; top: 44px; right: 22px; font-size: 13px; letter-spacing: .35em; color: #ffb000; text-shadow: 0 0 10px rgba(255,176,0,.7); pointer-events: none; animation: esch-fnord 1.4s ease-out forwards;">FNORD.</div>
       </sc-if>
     </div>
+
+    <div style="margin: 14px auto 0; max-width: 660px; text-align: center; font-size: 12px; letter-spacing: .04em; color: rgba(255,176,0,.72);">A demo of saved readings &mdash; not a live model. <a href="https://huggingface.co/lerugray/eschaton-7b" style="color:#ffb000; border-bottom:1px dotted rgba(255,176,0,.5); text-decoration:none;">Run the weights</a> to consult it yourself.</div>
 
     <!-- WHAT IT IS -->
     <div style="margin: 56px auto 0; max-width: 660px;">
